@@ -75,28 +75,3 @@ def chunking():
     return chunks
 
     
-
-
-
-# aloure_pdf_reader()
-
-
-# def vector_db_creation():
-
-#     pdf_data = str(aloure_pdf_reader())
-
-#     print(type(pdf_data))
-
-#     client = chromadb.PersistentClient(path="./alore_knowledge_base")
-#     collection = chroma_client.get_or_create_collection(name="alore_knowledge_base_collection")
-
-#     collection.add(
-#     documents = [pdf_data],
-#     metadatas = [{"source": "aloure info"}],
-#     ids = ["id1"])
-
-#     results = collection.query(query_texts=["how do i order?"], n_results=2)
-
-#     print(results)
-
-# vector_db_creation()

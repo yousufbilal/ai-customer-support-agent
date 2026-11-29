@@ -1,5 +1,6 @@
 from ollama import ChatResponse, chat
 from sqlite_db_tools import get_bouquets_for_occasion , get_bouquets_prices
+from rag_tool import chroma_rag_search
 
 message_list = []
 
@@ -14,9 +15,9 @@ while True:
   if user_input == "quit":
     break
 
-  available_functions = {'get_bouquets_for_occasion': get_bouquets_for_occasion , "get_bouquets_prices":get_bouquets_prices}
+  available_functions = {'get_bouquets_for_occasion': get_bouquets_for_occasion , "get_bouquets_prices":get_bouquets_prices , "chroma_rag_search":chroma_rag_search}
 
-  response: ChatResponse = chat('qwen2.5:3b', messages=message_list, tools=[get_bouquets_for_occasion,get_bouquets_prices])
+  response: ChatResponse = chat('qwen2.5:3b', messages=message_list, tools=[get_bouquets_for_occasion,get_bouquets_prices,chroma_rag_search])
 
   if response.message.tool_calls:
     message_list.append(response.message)
