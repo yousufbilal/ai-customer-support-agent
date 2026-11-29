@@ -1,19 +1,23 @@
 from chroma_db import chroma_db_func
 
 def chroma_rag_search(model_query):
-
     """
-    Search the Aloure Flowers knowledge base for the section that best matches a customer question.
+    Search the Aloure Flowers policy and information guide.
 
-    Use this tool whenever a customer asks about Aloure Flowers: bouquets, prices, sizes,
-    delivery, ordering, payment, or policies.
+    Call this for questions about how Aloure works: how to order, delivery areas
+    and timing, payment, gift messages, customised orders, refunds or damaged
+    flowers, subscriptions, corporate or wedding orders, flower care, pickup,
+    and contact details.
+    Do NOT call this for the price of a bouquet or for gift recommendations.
+    Use the price tool or the find bouquets tool for those.
 
     Args:
-        model_query (str): The customer's question, or a short search phrase based on it.
+        model_query (str): A short search phrase based on the customer's question.
+            Example: "can I pay cash on delivery" becomes "payment methods".
 
     Returns:
-        dict: The raw Chroma query results, including the matching document text,
-        ids and distances.
+        str: The matching section of the guide. If it says something is TBC,
+        do not guess. Hand the customer over to Hamza.
     """
 
     collection = chroma_db_func()

@@ -6,7 +6,7 @@ message_list = []
 
 while True:
 
-  user_input = input("enter: What occassion is the flowers needed for \nenter quit to end chat\n")
+  user_input = input("enter: This is Aloure AI chatbot how may i helo you today \nenter quit to end chat\n")
   messages = {'role': 'user', 'content': user_input}
   message_list.append(messages)
   # print("MESSAGES_1: ",message_list)
