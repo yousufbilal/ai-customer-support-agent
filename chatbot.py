@@ -1,26 +1,26 @@
 from ollama import ChatResponse, chat
-from sqlite_db import get_bouquets_for_occasion
+from sqlite_db_tools import get_bouquets_for_occasion , get_bouquets_prices
 
+message_list = []
 
 while True:
-  print("enter: What occassion is the flowers needed for \nenter quit to end chat")
-  user_input = input()
+
+  user_input = input("enter: What occassion is the flowers needed for \nenter quit to end chat\n")
+  messages = {'role': 'user', 'content': user_input}
+  message_list.append(messages)
+  # print("MESSAGES_1: ",message_list)
+  # print('Prompt:', message_list[0]['content'])
 
   if user_input == "quit":
     break
 
-  messages = [{'role': 'user', 'content': user_input}]
-  print('Prompt:', messages[0]['content'])
+  available_functions = {'get_bouquets_for_occasion': get_bouquets_for_occasion , "get_bouquets_prices":get_bouquets_prices}
 
-  available_functions = {'get_bouquets_for_occasion': get_bouquets_for_occasion}
-
-  response: ChatResponse = chat(
-    'llama3.2:latest',
-    messages=messages,
-    tools=[get_bouquets_for_occasion])
+  response: ChatResponse = chat('qwen2.5:3b', messages=message_list, tools=[get_bouquets_for_occasion,get_bouquets_prices])
 
   if response.message.tool_calls:
-    messages.append(response.message)
+    message_list.append(response.message)
+    # print("MESSAGES_2: ",message_list)
 
     for tool in response.message.tool_calls:
       function_to_call = available_functions.get(tool.function.name)
@@ -32,16 +32,14 @@ while True:
       else:
         print('Function', tool.function.name, 'not found')
         output = 'Function not found'
-        
-      messages.append({'role': 'tool', 'content': str(output), 'tool_name': tool.function.name})
 
-      final_response = chat('qwen2.5:3b', messages=messages)
+      message_list.append({'role': 'tool', 'content': str(output), 'tool_name': tool.function.name})
+      # print("MESSAGES_3: ",messages)
+
+      final_response = chat('qwen2.5:3b', messages=message_list)
+      message_list.append({'role': 'assistant ', 'content': final_response.message.content})
       print('Final response:', final_response.message.content)
 
-  else:
-    print('No tool calls returned from model')
-    break
-
-
-
-  
+  # else:
+  #   print('No tool calls returned from model')
+  #   break
