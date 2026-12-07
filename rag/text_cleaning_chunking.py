@@ -4,7 +4,7 @@ import chromadb
 chroma_client = chromadb.Client()
 
 def aloure_pdf_reader():
-    reader = PdfReader('Aloure_Flowers_Knowledge_Base.pdf')
+    reader = PdfReader('data/Aloure_Flowers_Knowledge_Base.pdf')
 
     full_text = ""
     cleaned_text = ""
@@ -34,44 +34,26 @@ def aloure_pdf_reader():
 
 
 def chunking():
-    headings = ["1. How to use this document",
+    chunks = []
+
+    headings = [
                 "2. About Aloure Flowers",
                 "3. How ordering works today",
-                "4. Sizes and pricing rules",
                 "5. Delivery",
-                "6. Catalogue",
-                "6.1 Price list (confirmed prices)",
-                "6.2 Bouquet details",
-                "6.3 Recommending a bouquet",
-                "7. Common questions and suggested answers",
-                "8. When the bot must hand over to Hamza",
-                "9. Sample conversations",
-                "10. To confirm before launch",
-                "11. Notes for the developer",]
+                "6.2 Bouquet details",]
 
-    chunks = []
     cleaned_text = aloure_pdf_reader()
 
     split_lines = cleaned_text.splitlines()
 
     for values in headings:
+
         index_values = split_lines.index(values)
-        # print("index value:",index_values," The Value:", values)
 
-    chunks.append(split_lines[2:9])
     chunks.append(split_lines[9:28])
-    chunks.append(split_lines[28:39])
-    chunks.append(split_lines[39:51])
+    chunks.append(split_lines[28:37])
     chunks.append(split_lines[51:63])
-    chunks.append(split_lines[63:93])
-    chunks.append(split_lines[93:195])
-    chunks.append(split_lines[195:207])
-    chunks.append(split_lines[207:239])
-    chunks.append(split_lines[239:251])
-    chunks.append(split_lines[251:265])
-    chunks.append(split_lines[265:276])
-    chunks.append(split_lines[276:])
-
+    
     return chunks
 
-    
+chunking()

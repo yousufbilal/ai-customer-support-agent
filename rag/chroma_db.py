@@ -1,5 +1,5 @@
 import chromadb
-from text_cleaning_chunking import chunking
+from rag.text_cleaning_chunking import chunking
 
 def chroma_db_func():
 
@@ -8,7 +8,7 @@ def chroma_db_func():
 
     chunked_data = chunking()
 
-    chroma_client = chromadb.PersistentClient(path="./chroma_store")
+    chroma_client = chromadb.PersistentClient(path="data/chroma_store")
 
     collection = chroma_client.get_or_create_collection(name="Aloure_knoweldge_base_collection")
 
@@ -17,8 +17,6 @@ def chroma_db_func():
         collection_ids = f'id{num_id}'
         id_lenght.append(collection_ids)
         string_conversion_chunk = " ".join(chunked_data[x])
-        # print(string_conversion_chunk)
-        # print(collection_ids)
 
         collection.add(
             ids = collection_ids,
@@ -34,4 +32,5 @@ def chroma_db_func():
 
     # print(results)
 
-# chroma_db_func()
+chroma_db_func()
+
