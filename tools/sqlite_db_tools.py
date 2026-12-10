@@ -1,4 +1,5 @@
 import sqlite3
+from collections import Counter
 
 def get_bouquets_for_occasion(occasion, name = None):
     """
@@ -27,7 +28,6 @@ def get_bouquets_for_occasion(occasion, name = None):
         result = response.fetchall()
         connection.close()
         return result
-    
 
     if bouquet_occasion:
         response = connection.execute("SELECT * FROM bouquet_occasions INNER JOIN bouquet_prices ON bouquet_occasions.bouquet_id=bouquet_prices.bouquet_id WHERE occasion = ?",[bouquet_occasion])
@@ -58,6 +58,8 @@ def get_bouquets_prices(minimum = None, maximum = None,name = None, ):
 
     # if minimum == "True" or minimum == "true":
 
+    print(name)
+
     if minimum and name:
         response = connection.execute("SELECT * FROM bouquet_prices WHERE bouquet_id LIKE ? ORDER BY price_rs ASC LIMIT 10", [f"%{name}%"])
         result = response.fetchall()
@@ -85,17 +87,43 @@ def get_bouquets_prices(minimum = None, maximum = None,name = None, ):
 
     if name:
         response = connection.execute("SELECT * FROM bouquet_prices WHERE bouquet_id LIKE ?", [f"%{name}%"])
+        result = response.fetchall()
+        connection.close()
+        return result
+
     else:
         response = connection.execute("SELECT * FROM bouquet_prices")
+        result = response.fetchall()
+        connection.close()
+        return result
 
-    result = response.fetchall()
-    print()
-    # print("RESULT",result, end="\n")
-    print()
-    connection.close()
-    return result
 
-# get_bouquets_prices(None, "YES", None)
+# get_bouquets_prices(None, "YES", "classic red rose")
+
+
+def fuzzy_matching(name):
+
+    connection = sqlite3.connect("data/aloure_flowers.db")
+
+    flowers_list = []
+    complete_flower_list = []
+
+    list_conversion = name.split()
+    # print(list_conversion)
+
+    for index, x in enumerate(list_conversion):
+        response = connection.execute("SELECT DISTINCT bouquet_id FROM bouquet_prices WHERE bouquet_id LIKE ?", [f"%{x}%"])
+        result = response.fetchall()
+        flowers_list.append(result)
+
+    for  x in flowers_list:
+        for  y in x:
+            complete_flower_list.append(y[0])
+
+    print(complete_flower_list)
+
+
+fuzzy_matching("rose")
 
 # get_bouquets_for_occasion("for her")
 

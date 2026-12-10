@@ -1,7 +1,6 @@
 from ollama import ChatResponse, chat
 from tools import get_bouquets_for_occasion, get_bouquets_prices, chroma_rag_search
 
-
 def cahtbot_func():
 
     message_list = []
@@ -15,6 +14,7 @@ def cahtbot_func():
     - Write prices as Rs. 2,000. Never guess a price.
     - Only use prices from tool results. Call a tool for every new question.
     - If you don't know, give the WhatsApp number and website.
+    - Do not entertain off-topic questions always guide back to flowers.
 
     Contact:
       WhatsApp: +92 335 8477841 (https://wa.me/923358477841)
