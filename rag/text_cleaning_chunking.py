@@ -53,7 +53,7 @@ def chunking():
     chunks.append(split_lines[9:28])
     chunks.append(split_lines[28:37])
     chunks.append(split_lines[51:63])
-    
+
     return chunks
 
 chunking()

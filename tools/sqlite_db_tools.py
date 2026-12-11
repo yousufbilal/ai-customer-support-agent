@@ -1,5 +1,6 @@
 import sqlite3
 from collections import Counter
+import difflib
 
 def get_bouquets_for_occasion(occasion, name = None):
     """
@@ -53,52 +54,48 @@ def get_bouquets_prices(minimum = None, maximum = None,name = None, ):
         "cheapest roses" -> name="rose", minimum=True
         "most expensive flower" -> maximum=True
     """
-
     connection = sqlite3.connect("data/aloure_flowers.db")
 
-    # if minimum == "True" or minimum == "true":
+    fuzzy_matching_result = fuzzy_matching(name)
 
-    print(name)
+    # print("GET CLOSE MATCH TEST",difflib.get_close_matches("roze", fuzzy_matching_result, n=1))
 
-    if minimum and name:
-        response = connection.execute("SELECT * FROM bouquet_prices WHERE bouquet_id LIKE ? ORDER BY price_rs ASC LIMIT 10", [f"%{name}%"])
-        result = response.fetchall()
-        connection.close()
-        return result
+    final_flower_list = []
 
-    if maximum and name:
-        response = connection.execute("SELECT * FROM bouquet_prices WHERE bouquet_id LIKE ? ORDER BY price_rs ASC LIMIT 10", [f"%{name}%"])
-        result = response.fetchall()
-        connection.close()
-        return result
-    
-    if minimum:
-        response = connection.execute("SELECT * FROM bouquet_prices ORDER BY price_rs ASC LIMIT 10")
-        result = response.fetchall()
-        connection.close()
-        return result
+    for x in fuzzy_matching_result:
 
-    # if maximum == "True" or maximum == "true":
-    if maximum:
-        response = connection.execute("SELECT * FROM bouquet_prices ORDER BY price_rs DESC LIMIT 10")
-        result = response.fetchall()
-        connection.close()
-        return result    
+        if minimum and x:
+            response = connection.execute("SELECT * FROM bouquet_prices WHERE bouquet_id LIKE ? ORDER BY price_rs ASC LIMIT 10", [f"%{x}%"])
+            result = response.fetchall()
+            final_flower_list.append(result)
 
-    if name:
-        response = connection.execute("SELECT * FROM bouquet_prices WHERE bouquet_id LIKE ?", [f"%{name}%"])
-        result = response.fetchall()
-        connection.close()
-        return result
+        elif maximum and x:
+            response = connection.execute("SELECT * FROM bouquet_prices WHERE bouquet_id LIKE ? ORDER BY price_rs DESC LIMIT 10", [f"%{x}%"])
+            result = response.fetchall()
+            final_flower_list.append(result)
+        
+        # elif minimum:
+        #     response = connection.execute("SELECT * FROM bouquet_prices ORDER BY price_rs ASC LIMIT 10")
+        #     result = response.fetchall()
+        #     final_flower_list.append(result)
 
-    else:
-        response = connection.execute("SELECT * FROM bouquet_prices")
-        result = response.fetchall()
-        connection.close()
-        return result
+        # elif maximum:
+        #     response = connection.execute("SELECT * FROM bouquet_prices ORDER BY price_rs DESC LIMIT 10")
+        #     result = response.fetchall()
+        #     final_flower_list.append(result)
 
+        elif x:
+            response = connection.execute("SELECT * FROM bouquet_prices WHERE bouquet_id LIKE ?", [f"%{x}%"])
+            result = response.fetchall()
+            final_flower_list.append(result)
 
-# get_bouquets_prices(None, "YES", "classic red rose")
+        else:
+            response = connection.execute("SELECT * FROM bouquet_prices")
+            result = response.fetchall()
+            final_flower_list.append(result)
+
+    connection.close()
+    return final_flower_list
 
 
 def fuzzy_matching(name):
@@ -108,25 +105,35 @@ def fuzzy_matching(name):
     flowers_list = []
     complete_flower_list = []
 
-    list_conversion = name.split()
-    # print(list_conversion)
+    if name:
+        list_conversion = name.split()
 
-    for index, x in enumerate(list_conversion):
-        response = connection.execute("SELECT DISTINCT bouquet_id FROM bouquet_prices WHERE bouquet_id LIKE ?", [f"%{x}%"])
+        for index, x in enumerate(list_conversion):
+            response = connection.execute("SELECT DISTINCT bouquet_id FROM bouquet_prices WHERE bouquet_id LIKE ?", [f"%{x}%"])
+            result = response.fetchall()
+            flowers_list.append(result)
+
+        for  x in flowers_list:
+            for  y in x:
+                complete_flower_list.append(y[0])
+
+        return complete_flower_list
+    
+    else:
+        response = connection.execute("SELECT * FROM bouquet_prices ORDER BY price_rs ASC LIMIT 15")
         result = response.fetchall()
         flowers_list.append(result)
 
-    for  x in flowers_list:
-        for  y in x:
-            complete_flower_list.append(y[0])
+        for  x in flowers_list:
+            for  y in x:
+                complete_flower_list.append(y[0])
 
-    print(complete_flower_list)
+        return complete_flower_list
+    
+
+# get_bouquets_prices("Yes", None, None)
+# get_bouquets_prices(None, None, "rose")
 
 
-fuzzy_matching("rose")
-
+# fuzzy_matching("classic red rose")
 # get_bouquets_for_occasion("for her")
-
-
-
-
