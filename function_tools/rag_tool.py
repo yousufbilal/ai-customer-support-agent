@@ -1,6 +1,6 @@
 from rag.chroma_db import chroma_db_func
 
-def chroma_rag_search(model_query):
+def chroma_rag_search(model_query:str) ->str:
     """
     Search the Aloure Flowers information guide.
 

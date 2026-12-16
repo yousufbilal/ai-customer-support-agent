@@ -1,10 +1,8 @@
-from ollama import ChatResponse, chat
 from gemini import gemini_api
-from tools import get_bouquets_for_occasion, get_bouquets_prices, chroma_rag_search
 
-gemini_api_func = gemini_api.ai_chatbot_api_func
+gemini_api_function = gemini_api.gemini_api_func
 
-def cahtbot_func():
+def chatbot_function():
 
     message_list = []
 
@@ -39,58 +37,26 @@ def cahtbot_func():
 
     print("How may i help you 🌸 \nenter quit to end \n")
 
+    gemini_api_function = gemini_api.gemini_api_func
+
     while True:
 
         user_input = input("text:")
 
-        messages = {'role': 'user', 'content': user_input}
-        system_prompt = {'role': 'system', 'content': system_prompt_text}
+        messages = user_input
 
         message_list.append(messages)
-        message_list.append(system_prompt)
-        
+
         if user_input == "quit":
             break
 
-        available_functions = {
-            'get_bouquets_for_occasion': get_bouquets_for_occasion,
-            'get_bouquets_prices': get_bouquets_prices,
-            'chroma_rag_search': chroma_rag_search,
-        }
+        response = gemini_api_function(system_prompt_text, message_list)
 
-        gemini_api_func(message_list,available_functions)
+        message_list.append(response)
 
-        print(gemini_api_func)
+        print(response)
 
-        # response: ChatResponse = chat(
-        #     'qwen2.5:3b',
-        #     # "qwen3:4b",
-        #     messages=message_list,
-        #     tools=[get_bouquets_for_occasion, get_bouquets_prices, chroma_rag_search],
-        # )
+        return response
+        
 
-        if gemini_api_func.message.tool_calls:
-            message_list.append(gemini_api_func.message)
-
-            for tool in gemini_api_func.message.tool_calls:
-                function_to_call = available_functions.get(tool.function.name)
-
-                if function_to_call:
-                    print('Calling function:', tool.function.name)
-                    print('Arguments:', tool.function.arguments)
-                    output = function_to_call(**tool.function.arguments)
-                else:
-                    print('Function', tool.function.name, 'not found')
-                    output = 'Function not found'
-
-                message_list.append({'role': 'tool', 'content': str(output), 'tool_name': tool.function.name})
-
-            final_response = chat('qwen2.5:3b', messages=message_list)
-            message_list.append({'role': 'assistant ', 'content': final_response.message.content})
-            print('Final response:', final_response.message.content)
-
-        else:
-            # print('****No tool calls returned from model***')
-            print(gemini_api_func.message.content)
-
-cahtbot_func()
+chatbot_function()

@@ -2,7 +2,7 @@ import sqlite3
 from collections import Counter
 import difflib
 
-def get_bouquets_for_occasion(occasion, name = None):
+def get_bouquets_for_occasion(occasion: str = None, name: str= None) ->str:
     """
     Suggest bouquets for an occasion.
 
@@ -40,7 +40,7 @@ def get_bouquets_for_occasion(occasion, name = None):
 
 
 
-def get_bouquets_prices(minimum = None, maximum = None,name = None, ):
+def get_bouquets_prices(minimum: str = None, maximum: str = None,  name: str = None, ) -> str:
     """
     Get bouquet prices, including the cheapest or most expensive.
 
@@ -58,7 +58,6 @@ def get_bouquets_prices(minimum = None, maximum = None,name = None, ):
 
     fuzzy_matching_result = fuzzy_matching(name)
 
-    # print("GET CLOSE MATCH TEST",difflib.get_close_matches("roze", fuzzy_matching_result, n=1))
 
     final_flower_list = []
 
@@ -73,16 +72,6 @@ def get_bouquets_prices(minimum = None, maximum = None,name = None, ):
             response = connection.execute("SELECT * FROM bouquet_prices WHERE bouquet_id LIKE ? ORDER BY price_rs DESC LIMIT 10", [f"%{x}%"])
             result = response.fetchall()
             final_flower_list.append(result)
-        
-        # elif minimum:
-        #     response = connection.execute("SELECT * FROM bouquet_prices ORDER BY price_rs ASC LIMIT 10")
-        #     result = response.fetchall()
-        #     final_flower_list.append(result)
-
-        # elif maximum:
-        #     response = connection.execute("SELECT * FROM bouquet_prices ORDER BY price_rs DESC LIMIT 10")
-        #     result = response.fetchall()
-        #     final_flower_list.append(result)
 
         elif x:
             response = connection.execute("SELECT * FROM bouquet_prices WHERE bouquet_id LIKE ?", [f"%{x}%"])
@@ -95,6 +84,7 @@ def get_bouquets_prices(minimum = None, maximum = None,name = None, ):
             final_flower_list.append(result)
 
     connection.close()
+
     return final_flower_list
 
 
