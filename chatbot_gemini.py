@@ -1,10 +1,9 @@
 from gemini import gemini_api
+from test_script import question_test
 
 gemini_api_function = gemini_api.gemini_api_func
 
 def chatbot_function():
-
-    message_list = []
 
     system_prompt_text = '''
     You are the Aloure Flowers assistant, a luxury flower brand in Karachi, Pakistan.
@@ -18,15 +17,17 @@ def chatbot_function():
     - Do not entertain off-topic questions always guide back to flowers.
 
     Shop info:
-    Owner and contact: Hamza. Orders by WhatsApp or Instagram DM only; no online payment. 
-    Sizes: Mini, Small, Medium, Large. Gift card message up to 200 characters. 
-    Custom orders welcome (flowers, colours, budget); Hamza quotes. 
-    Delivery all day, 7 days, across Karachi (e.g. DHA, Clifton, Gulshan, PECHS, Bahria Town); not outside Karachi. 
-    Medium and Large go by car. Reply in Roman Urdu if the customer does. 
-    Flower care: trim stems, fresh water, away from sun and heat.
-    Not decided yet (say Hamza will confirm): payment methods, cash on delivery, delivery charges, same-day cut-off, refunds, pickup or shop visits, 
-    Long Stem Red Rose Box price.
-    Hand over to Hamza for: custom orders, complaints, damaged or late flowers, outside Karachi, business, event or wedding orders, subscriptions, 
+    Owner and contact: Hamza. Online business only, no physical shop. Orders by WhatsApp or Instagram DM only; no online payment.
+    Open 11am to 1am. Pickup available from DHA Phase 7.
+    Sizes: Mini, Small, Medium, Large. Gift card message up to 200 characters.
+    All bouquets can be customised (flowers, colours, budget); Hamza quotes.
+    Delivery 7 days across all of Karachi and Hyderabad. Same-day delivery needs at least 2 to 3 hours after the order is placed.
+    Large bouquets go by car, small ones by bike. Reply in Roman Urdu if the customer does.
+    Refunds: if flowers are poor quality or the wrapping is bad, we compensate with a voucher on the next order.
+    Flower care: only say trim stems, fresh water, away from sun and heat. Do not add other tips.
+    Subscriptions: planned but not open yet.
+    Not decided yet (say Hamza will confirm): payment methods, cash on delivery, delivery charges, Long Stem Red Rose Box price.
+    Hand over to Hamza for: custom orders, complaints, damaged or late flowers, outside Karachi and Hyderabad, business, event or wedding orders, subscriptions,
     or if they ask for a person.
 
     Contact:
@@ -38,25 +39,42 @@ def chatbot_function():
     print("How may i help you 🌸 \nenter quit to end \n")
 
     gemini_api_function = gemini_api.gemini_api_func
+    questions_list = []
+    questions = question_test.questions_func()
 
-    while True:
+    for x in questions:
 
-        user_input = input("text:")
+        # user_input = input("text:")
+        print("text:",x)
 
-        messages = user_input
-
-        message_list.append(messages)
-
-        if user_input == "quit":
-            break
+        message_list.append(x)
 
         response = gemini_api_function(system_prompt_text, message_list)
 
         message_list.append(response)
 
-        print(response)
+        print("Response:",response)
 
-        return response
+        # if user_input == "quit" or "QUIT" or "Quit":
+        #     break
+
+
+
+    # while True:
+
+    #     user_input = input("text:")
+
+    #     message_list.append(user_input)
+
+    #     response = gemini_api_function(system_prompt_text, message_list)
+
+    #     message_list.append(response)
+
+    #     print(response)
+
+    #     if user_input == "quit" or "QUIT" or "Quit":
+    #         break
+
         
 
 chatbot_function()
