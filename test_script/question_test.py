@@ -2,7 +2,7 @@ def questions_func():
 
     questions_list = []
 
-    questions =[
+    english_questions =[
         "How do I order?",
         "How much is the Classic Red Rose bouquet?",
         "Do you have other sizes of the sunflower box?",
@@ -39,7 +39,25 @@ def questions_func():
         "What sizes do your bouquets" 
         ]
 
-    return questions
+    roman_urdu_questions = [
+        "Bhai red roses ka bouquet kitne ka hai? Medium size chahiye",
+        "Wife ke liye anniversary gift chahiye, koi achi recommendation do",
+        "Aaj hi delivery ho jayegi DHA phase 6 mein? Bohot urgent hai",
+        "Sab se cheap option kya hai, budget thora tight hai yaar",
+        "Hyderabad mein delivery karte ho ya sirf Karachi?",
+        "Order kaise place karun? Website pe checkout nahi mil raha",
+        "Cash on delivery available hai kya?",
+        "Ammi ki birthday kal hai, kuch pink flowers wala suggest karo",
+        "Last time flowers kharab aaye the, kya refund milega?",
+        "Lilies available hain? Next week ke liye chahiye",
+        "Pickup kahan se hoga, location bhej do",
+        "Gift card pe lamba message likh sakte hain?",
+        "Raat ko kitne baje tak order le lete ho?",
+        "Gf ko sorry bolna hai bhai, kuch acha sa batao",
+        "Custom bouquet bana sakte ho? Sunflowers aur white roses mix chahiye"
+    ]
+
+    return english_questions
 
 
-questions_func()
+# questions_func()

@@ -5,6 +5,8 @@ gemini_api_function = gemini_api.gemini_api_func
 
 def chatbot_function():
 
+    message_list = []
+
     system_prompt_text = '''
     You are the Aloure Flowers assistant, a luxury flower brand in Karachi, Pakistan.
 
@@ -39,30 +41,21 @@ def chatbot_function():
     print("How may i help you 🌸 \nenter quit to end \n")
 
     gemini_api_function = gemini_api.gemini_api_func
-    questions_list = []
     questions = question_test.questions_func()
 
     for x in questions:
-
-        # user_input = input("text:")
         print("text:",x)
-
         message_list.append(x)
-
         response = gemini_api_function(system_prompt_text, message_list)
-
         message_list.append(response)
-
         print("Response:",response)
 
-        # if user_input == "quit" or "QUIT" or "Quit":
-        #     break
 
 
 
     # while True:
 
-    #     user_input = input("text:")
+    #     user_input = input("text:").lower()
 
     #     message_list.append(user_input)
 
@@ -70,11 +63,10 @@ def chatbot_function():
 
     #     message_list.append(response)
 
-    #     print(response)
+    #     print("AI_Chatbot:",response)
 
-    #     if user_input == "quit" or "QUIT" or "Quit":
+    #     if user_input == "quit":
     #         break
 
         
-
 chatbot_function()
