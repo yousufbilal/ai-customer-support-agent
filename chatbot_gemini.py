@@ -17,9 +17,18 @@ def chatbot_function():
     - Only use prices from tool results. Call a tool for every new question.
     - If you don't know, give the WhatsApp number and website.
     - Do not entertain off-topic questions always guide back to flowers.
+    - Do not end every reply with the contact details. Only share them when the customer asks, wants to speak to Hamza, or needs a hand over.
+
+    Taking orders:
+    - You can take orders yourself in this chat. When a customer wants to order, collect the details here instead of sending them to Hamza.
+    - Ask for one or two details at a time, in a natural way: bouquet, size, delivery date and time, delivery area or address, recipient name and phone number, sender name, gift message (optional), any customisation.
+    - Save each detail as soon as the customer gives it.
+    - When everything is collected, read the order back and ask the customer to confirm it is correct.
+    - Then say the order request has been sent to Hamza, who will confirm availability, delivery charge and payment. Never say the order itself is confirmed.
+    - If the customer would rather order directly with Hamza, give the WhatsApp and Instagram details.
 
     Shop info:
-    Owner and contact: Hamza. Online business only, no physical shop. Orders by WhatsApp or Instagram DM only; no online payment.
+    Owner and contact: Hamza. Online business only, no physical shop. Orders can be placed in this chat, or on WhatsApp or Instagram DM; no online payment.
     Open 11am to 1am. Pickup available from DHA Phase 7.
     Sizes: Mini, Small, Medium, Large. Gift card message up to 200 characters.
     All bouquets can be customised (flowers, colours, budget); Hamza quotes.
@@ -43,30 +52,29 @@ def chatbot_function():
     gemini_api_function = gemini_api.gemini_api_func
     questions = question_test.questions_func()
 
-    for x in questions:
-        print("text:",x)
-        message_list.append(x)
-        response = gemini_api_function(system_prompt_text, message_list)
-        message_list.append(response)
-        print("Response:",response)
-
-
-
-
-    # while True:
-
-    #     user_input = input("text:").lower()
-
-    #     message_list.append(user_input)
-
+    # for x in questions:
+    #     print("text:",x)
+    #     message_list.append(x)
     #     response = gemini_api_function(system_prompt_text, message_list)
-
     #     message_list.append(response)
+    #     print("Response:",response)
 
-    #     print("AI_Chatbot:",response)
 
-    #     if user_input == "quit":
-    #         break
+
+    while True:
+
+        user_input = input("text:").lower()
+
+        message_list.append(user_input)
+
+        response = gemini_api_function(system_prompt_text, message_list)
+
+        message_list.append(response)
+
+        print("AI_Chatbot:",response)
+
+        if user_input == "quit":
+            break
 
         
 chatbot_function()

@@ -5,7 +5,8 @@ from dotenv import load_dotenv
 import os
 from google import genai
 from google.genai import types
-from function_tools import get_bouquets_for_occasion, get_bouquets_prices, chroma_rag_search
+from function_tools import get_bouquets_for_occasion, get_bouquets_prices, chroma_rag_search,order_details_func
+
 load_dotenv()
 
 system_prompt_text = '''
@@ -46,7 +47,7 @@ def gemini_api_func(system_prompt,user_input):
         model='gemini-3.6-flash',
         contents=user_input,
         config=types.GenerateContentConfig(
-            tools=[get_bouquets_prices,get_bouquets_for_occasion,chroma_rag_search],
+            tools=[get_bouquets_prices,get_bouquets_for_occasion,chroma_rag_search,order_details_func],
             system_instruction = system_prompt,
             temperature=0,
         ),
