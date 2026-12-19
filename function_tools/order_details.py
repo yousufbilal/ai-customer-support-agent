@@ -60,6 +60,7 @@ def order_details_func(
 
    return order_details
 
+
 # order_details_func(
 #     bouquet="Blush Garden",
 #     size="Medium",
