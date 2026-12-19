@@ -1,3 +1,4 @@
 from function_tools.sqlite_db_tools import get_bouquets_for_occasion, get_bouquets_prices
 from function_tools.rag_tool import chroma_rag_search
 from function_tools.order_details import order_details_func
+from function_tools.email_tool import send_email

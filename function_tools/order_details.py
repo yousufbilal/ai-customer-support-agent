@@ -1,4 +1,5 @@
 from typing import Optional
+from function_tools.email_tool import send_email
 
 def order_details_func(
       bouquet: str,
@@ -58,19 +59,8 @@ def order_details_func(
       "custom_request": custom_request,
    }
 
+   send_email(order_details)
+
+#    email_Sent = order_detail_email(order_details)
+
    return order_details
-
-
-# order_details_func(
-#     bouquet="Blush Garden",
-#     size="Medium",
-#     price=8000,
-#     delivery_date="26 December",
-#     delivery_time="4pm",
-#     address="House 12, Street 5, DHA Phase 6, Karachi",
-#     recipient_name="Ayesha",
-#     recipient_phone="03001234567",
-#     sender_name="Bilal",
-#     sender_phone="03009876543",
-#     gift_message="Happy birthday Ayesha, love you!",
-# )
