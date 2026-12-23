@@ -62,3 +62,6 @@ def send_email(order_details:str)->str:
 #     "gift_message": "Happy anniversary Sana, here's to many more!",
 #     "custom_request": "Add a few white roses",
 # })
+
+
+# TEST NUMBER WHATSAPP +1 (555) 645-1438
