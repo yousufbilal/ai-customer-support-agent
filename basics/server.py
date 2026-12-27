@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 VERIFY_TOKEN = "my_secret_word"  
 
-@app.route("/webhook", methods=["GET"])
+@app.route("/test", methods=["GET"])
 def verify_webhook():
     token = request.args.get("hub.verify_token")
     challenge = request.args.get("hub.challenge")
@@ -15,7 +15,7 @@ def verify_webhook():
     return "Wrong token", 403
 
 
-@app.route("/webhook",methods=['GET', 'POST'])
+@app.route("/test",methods=['GET', 'POST'])
 def hello_world():
     variable = request.get_json()
     print(variable["entry"][0]["changes"][0]["value"]["messages"][0]["text"]["body"])
