@@ -1,5 +1,6 @@
 from ollama import ChatResponse, chat
-from function_tools import get_bouquets_for_occasion, get_bouquets_prices, chroma_rag_search
+from function_tools import get_bouquets_for_occasion, get_bouquets_prices, chroma_rag_search,send_whatsapp_message
+from whatsapp_receiver import receive_user_text
 
 def cahtbot_func():
 
@@ -38,7 +39,7 @@ def cahtbot_func():
 
     while True:
 
-        user_input = input("text:")
+        user_input = input("USER TEXT:")
 
         messages = {'role': 'user', 'content': user_input}
         system_prompt = {'role': 'system', 'content': system_prompt_text}
@@ -80,10 +81,13 @@ def cahtbot_func():
 
             final_response = chat('qwen2.5:3b', messages=message_list)
             message_list.append({'role': 'assistant ', 'content': final_response.message.content})
-            print('Final response:', final_response.message.content)
+            print('**TOOL RESPONSE**', final_response.message.content)
+            whatsapp_response = send_whatsapp_message()
 
         else:
             # print('****No tool calls returned from model***')
-            print(response.message.content)
+            print("**NO TOOL RESPONSE**",response.message.content)
+            whatsapp_response = send_whatsapp_message(response.message.content)
+
 
 cahtbot_func()

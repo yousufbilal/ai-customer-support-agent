@@ -17,7 +17,6 @@ def verify_webhook():
 
 @app.route("/test",methods=["GET","POST"])
 def receive_user_text():
-
     variable = request.get_json()
     response = variable["entry"][0]["changes"][0]["value"]["messages"][0]["text"]["body"]
     print("USER TEST:",response)
